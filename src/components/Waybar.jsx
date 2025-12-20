@@ -62,7 +62,9 @@ export default  function Waybar() {
                     </div>
 
                     <div className='BarOptionDiv CartWrapper'>
+                        <Link to="/build">
                         <button className='CartIcon' type='button' onClick={toggleOpen} aria-expanded={open} aria-label='Build'>
+
                             🛠️ Build
                             {/**
                              * span div that will show the cart 
@@ -70,10 +72,11 @@ export default  function Waybar() {
                              */}
                             {totalCount > 0 && <span className='CartBadge'>{totalCount}</span>}
                         </button>
+                        </Link>
+                        
                         {/**
                          * cart interface and when opened
-                         */}
-                        {open && (
+                         * {open && (
                             <div className='CartDropdown' role='menu'>
                                 {cart.length === 0 ? (
                                     <div className='CartEmpty'>Cart is empty</div>
@@ -87,6 +90,8 @@ export default  function Waybar() {
                                 )}
                             </div>
                         )}
+                         */}
+                        
                     </div>
                 </div>
             </div>

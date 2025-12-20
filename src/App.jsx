@@ -5,6 +5,7 @@ import './App.css'
 import Products from './pages/Products'
 import Cpu from './pages/p_products/Cpu'
 import Moth from './pages/p_products/Moth'
+import Mem from './pages/p_products/Mem'
 
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
 
         <Route path="/products/cpu" element= {<Cpu/>}/>
         <Route path="/products/moth" element= {<Moth/>}/>
+        <Route path="/products/ram" element= {<Mem/>}/>
         
       </Routes>
     </BrowserRouter>

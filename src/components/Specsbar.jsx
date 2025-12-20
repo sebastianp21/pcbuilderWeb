@@ -1,24 +1,15 @@
 import './Specsbar.css'
 
-function SpecsOption(specs, children) {
-    const[isActive,setIsActive] = useState(false);
+const SORT_CPU_FIELDS = {
+  name: "Name",
+  cores: "Core Count",
+  baseClock: "Performance Core Clock",
+  boostClock: "Performance Core Boost Clock",
+  microarch: "Microarchitecture",
+  tdp: "TDP"
+};
 
-    return (
-        <>
-        <div className='specButton' onClick={
-            () => alert(dataSpecsCPU[key])
-            }>
-            <span>^</span>
-            <p className='specsFont'>{specs}</p>
-        </div>
-        <p>{children}</p>
-        </>
-
-    );
-
-}
-
-export default function Specsbar() {
+export default function Specsbar({onSort}) {
 
     {/**
         Change const to Name : 'cpu.metadata.name'
@@ -26,27 +17,18 @@ export default function Specsbar() {
         #https://react.dev/learn/sharing-state-between-components 
         */}
 
-    const dataSpecsCPU = {
-        specName : 'Name',
-        specCores : 'Core Count',
-        specPerfCore : 'Performance Core Clock',
-        specPerfCoreBoost : 'Performance Core Boost Clock',
-        spechMicroarch : 'Microarchitecture',
-        specPrice : 'Price'
-
-    };
-
     return (
         <>
             <div className="specsbars_cont cpu_item_row">
                 
-                {Object.keys(dataSpecsCPU).map((key) => (
+                {Object.entries(SORT_CPU_FIELDS).map(([key, label]) => (
                     <div className=" specsbars_div" key={key}>
-                        <div className='specButton' onClick={
-                            () => alert(dataSpecsCPU[key])
-                        }>
-                            <span>^</span>
-                            <p className='specsFont'>{dataSpecsCPU[key]}</p>
+                        <div 
+                        className='specButton' 
+                        onClick={() => onSort(key)}
+                        >
+                            <span> ^</span>
+                            <p className='specsFont'>{label}</p>
                         </div>
                         
                     </div>

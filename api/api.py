@@ -1,7 +1,7 @@
 import time
 import os
 import json
-from flask import Flask, jsonify
+from flask import Flask, jsonify, request
 from sorting import insertionSort,quickSort
 
 app = Flask(__name__)
@@ -19,6 +19,9 @@ def fet_current_time():
 def fet_cpus():
     cpus_list = []
 
+    sort_key = request.args.get("sort")
+    order = request.args.get("order", "asc")
+
     path_to_CPUs = r'./data/open-db/CPU/'
 
     if not os.path.exists(path_to_CPUs):
@@ -31,36 +34,74 @@ def fet_cpus():
             data = json.load(json_file)
             cpus_list.append(data)
     
+    SORT_MAP = {
+        "name": lambda cpu: cpu["metadata"]["name"],
+        "cores": lambda cpu: cpu["cores"]["total"],
+        "baseClock": lambda cpu: cpu["clocks"]["performance"]["base"],
+        "boostClock": lambda cpu: cpu["clocks"]["performance"]["boost"],
+        "microarch": lambda cpu: cpu["microarchitecture"],
+        "tdp": lambda cpu: cpu["tdp"]
+    }
 
+    if sort_key in SORT_MAP:
+        cpus_list = quickSort(cpus_list, key=SORT_MAP[sort_key])
+
+        if order == "desc":
+            cpus_list.reverse()
 
     return jsonify(cpus_list)
 
-@app.route('/api/cpu/sortbyName')
-def fet_SortCPUsByName():
-    cpus_list = []
 
-    path_to_CPUs = r'./data/open-db/CPU/'
+@app.route('/api/moth')
+def fet_moth():
+    moths_list = []
 
-    if not os.path.exists(path_to_CPUs):
-        return jsonify({"error":"CPU data folder not found"})
+    path_to_MOTHs = r'./data/open-db/Motherboard/'
 
-    for file_name in [file for file in os.listdir(path_to_CPUs) if file.endswith('.json')]:
-        new_path = os.path.join(path_to_CPUs,file_name)
+    if not os.path.exists(path_to_MOTHs):
+        return jsonify({"error":"Motherboards data folder not found"})
+
+    for file_name in [file for file in os.listdir(path_to_MOTHs) if file.endswith('.json')]:
+        new_path = os.path.join(path_to_MOTHs,file_name)
 
         with open(new_path,'r') as json_file:
             data = json.load(json_file)
-            cpus_list.append(data)
-    #start sorting by name:
-    #metadata.name
+            moths_list.append(data)
+    return jsonify(moths_list)
 
-    #cpuName = insertionSort(cpus_list,key=lambda cpu:cpu['metadata']['name'])
-    #ans =quickSort(arr,key=lambda item: item['age'])
-    cpuName = quickSort(cpus_list,key=lambda cpu:cpu['metadata']['name'])
+@app.route('/api/ram')
+def fet_ram():
+    rams_list = []
 
-    return jsonify(cpuName)
+    path_to_RAMs = r'./data/open-db/RAM/'
 
+    if not os.path.exists(path_to_RAMs):
+        return jsonify({"error":"RAM data folder not found"})
 
+    for file_name in [file for file in os.listdir(path_to_RAMs) if file.endswith('.json')]:
+        new_path = os.path.join(path_to_RAMs,file_name)
 
+        with open(new_path,'r') as json_file:
+            data = json.load(json_file)
+            rams_list.append(data)
+    return jsonify(rams_list)
+
+@app.route('/api/stor')
+def fet_stor():
+    stors_list = []
+
+    path_to_STORs = r'./data/open-db/Storage/'
+
+    if not os.path.exists(path_to_STORs):
+        return jsonify({"error":"Storage data folder not found"})
+
+    for file_name in [file for file in os.listdir(path_to_STORs) if file.endswith('.json')]:
+        new_path = os.path.join(path_to_STORs,file_name)
+
+        with open(new_path,'r') as json_file:
+            data = json.load(json_file)
+            stors_list.append(data)
+    return jsonify(stors_list)
 
 if __name__ == "__main__":
 
