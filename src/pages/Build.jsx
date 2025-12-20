@@ -31,7 +31,7 @@ function Build() {
   // look up the selected item for each component slot
   const cpuItem = cart.find((it) => it.type === "cpu");
   const motherboardItem = cart.find((it) => it.type === "motherboard");
-  const memoryItem = cart.find((it) => it.type === "memory");
+  const memoryItem = cart.find((it) => it.type === "ram");
   const storageItem = cart.find((it) => it.type === "storage");
 
   return (

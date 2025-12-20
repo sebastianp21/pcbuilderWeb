@@ -49,22 +49,23 @@ function Mem() {
       return;
     }
 
-    // look for existing CPU with same id
-    const existingIndex = cart.findIndex((item) => item.id === id);
+    setCart((prevCart) => {
+      // look for existing CPU with same id
+    const existingIndex = prevCart.findIndex((item) => item.id === id);
     let newCart;
 
     if (existingIndex >= 0) {
       // bump quantity and ensure type is set
-      newCart = cart.map((item, i) =>
+      newCart = prevCart.map((item, i) =>
         i === existingIndex
           ? { ...item, qty: (item.qty || 1) + 1, type: "ram" }
           : item
       );
     } else {
       // NEW cart item – tag as cpu
-      newCart = [...cart, { id, name, qty: 1, type: "ram" }];
+      newCart = [...prevCart, { id, name, qty: 1, type: "ram" }];
     }
-      setCart(newCart);
+    
     try {
       localStorage.setItem("cart", JSON.stringify(newCart));
     } catch (e) {
@@ -72,6 +73,8 @@ function Mem() {
     }
     console.log("Added to cart:", { id, name, type: "ram" });
 
+    return newCart;
+    });
   }
 
   
