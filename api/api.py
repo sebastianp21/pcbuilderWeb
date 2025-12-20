@@ -56,6 +56,9 @@ def fet_cpus():
 def fet_moth():
     moths_list = []
 
+    sort_key = request.args.get("sort")
+    order = request.args.get("order", "asc")
+
     path_to_MOTHs = r'./data/open-db/Motherboard/'
 
     if not os.path.exists(path_to_MOTHs):
@@ -67,6 +70,25 @@ def fet_moth():
         with open(new_path,'r') as json_file:
             data = json.load(json_file)
             moths_list.append(data)
+
+    SORT_MAP = {
+        "name": lambda m: m.get("metadata", {}).get("name", ""),
+
+        "socket": lambda m: m.get("socket", ""),
+
+        "memorySlots": lambda m: m.get("memory", {}).get("slots", 0),
+
+        "memoryMax": lambda m: m.get("memory", {}).get("max", 0),
+
+        "formFactor": lambda m: m.get("form_factor", "")
+    }
+
+    if sort_key in SORT_MAP:
+        moths_list = quickSort(moths_list, key=SORT_MAP[sort_key])
+
+        if order == "desc":
+            moths_list.reverse()
+
     return jsonify(moths_list)
 
 @app.route('/api/ram')

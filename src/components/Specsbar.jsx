@@ -6,10 +6,37 @@ const SORT_CPU_FIELDS = {
   baseClock: "Performance Core Clock",
   boostClock: "Performance Core Boost Clock",
   microarch: "Microarchitecture",
-  tdp: "TDP"
+  price: "Price"
 };
 
-export default function Specsbar({onSort}) {
+const SORT_MOTH_FIELDS = {
+    name: "Name",
+    socket: "Socket",
+    memorySlots: "Memory Slots",
+    memoryMax: "Memory Max",
+    formFactor: "Form Factor",
+    price: "Price"
+
+};
+
+{/**
+    specs for motherboard:
+    "metadata" "name": "Gigabyte A520 M H AM4 DDR4 Micro ATX",
+    "socket": "LGA775",
+    "memory" "slots": 2
+    "memory" "max": 64,
+    "form_factor": "Micro ATX",
+    "color": "BLACK"
+     */}
+export default function Specsbar({ onSort, comp}) {
+    let field = {};
+
+    if (comp === "cpu") {
+        field = SORT_CPU_FIELDS;
+    } 
+    else if (comp === "moth") {
+        field = SORT_MOTH_FIELDS;
+    }
 
     {/**
         Change const to Name : 'cpu.metadata.name'
@@ -21,7 +48,7 @@ export default function Specsbar({onSort}) {
         <>
             <div className="specsbars_cont cpu_item_row">
                 
-                {Object.entries(SORT_CPU_FIELDS).map(([key, label]) => (
+                {Object.entries(field).map(([key, label]) => (
                     <div className=" specsbars_div" key={key}>
                         <div 
                         className='specButton' 

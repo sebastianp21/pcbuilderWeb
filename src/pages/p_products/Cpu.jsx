@@ -73,7 +73,7 @@ function Cpu() {
           <h1 className="p_title">CPUs</h1>
         </div>
 
-        <Specsbar onSort={handleSort}/>
+        <Specsbar comp="cpu" onSort={handleSort} />
 
         <div className="cpu_products">
           {cpus.map((cpu, index) => {

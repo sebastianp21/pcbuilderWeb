@@ -4,7 +4,8 @@ import Specsbar from "../../components/Specsbar";
 import { useEffect, useState } from "react";
 
 function Moth() {
-  const [cpus, setCpus] = useState([]);
+  const [boards, setBoards] = useState([]);
+  const [sortOrder, setSortOrder] = useState("asc");
 
   // local cart state synced with localStorage (same pattern as Cpu.jsx)
   const [cart, setCart] = useState(() => {
@@ -18,10 +19,20 @@ function Moth() {
   });
 
   useEffect(() => {
-    fetch("/api/cpu/sortbyName")
+    fetch("/api/moth")
       .then((res) => res.json())
-      .then((data) => setCpus(data));
+      .then((data) => setBoards(data));
   }, []);
+
+  function handleSort(key) {
+    const newOrder = sortOrder === "asc" ? "desc" : "asc";
+    setSortOrder(newOrder);
+
+    fetch(`/api/moth?sort=${key}&order=${newOrder}`)
+      .then((res) => res.json())
+      .then((data) => setBoards(data));
+  }
+
 
   function addToCart(board) {
     const id = board?.opendb_id ?? board?.metadata?.id ?? board?.id ?? null;
@@ -68,23 +79,23 @@ function Moth() {
         </div>
 
         <div className="cpu_productsUI">
-          <Specsbar />
+          <Specsbar comp="moth" onSort={handleSort}/>
 
           <div className="cpu_products">
-            {cpus.map((cpu, index) => {
+            {boards.map((board, index) => {
               const keyId =
-                cpu?.opendb_id ?? cpu?.metadata?.id ?? cpu?.id ?? index;
+                board?.opendb_id ?? board?.metadata?.id ?? board?.id ?? index;
               return (
                 <div className="cpu_item_row" key={keyId}>
-                  <div className="cpu_item_specs">{cpu.metadata.name}</div>
-                  <div className="cpu_item_specs">{cpu.cores.total}</div>
+                  <div className="cpu_item_specs">{board.metadata?.name}</div>
+                  <div className="cpu_item_specs">{board.socket ?? "—"}</div>
                   <div className="cpu_item_specs">
-                    {cpu.clocks.performance.base}
+                    {board.memory?.slots ?? "—"}
                   </div>
                   <div className="cpu_item_specs">
-                    {cpu.clocks.performance.boost}
+                    {board.memory?.max ?? "—"} GB
                   </div>
-                  <div className="cpu_item_specs">{cpu.microarchitecture}</div>
+                  <div className="cpu_item_specs">{board.form_factor ?? "—"}</div>
                   <div className="cpu_item_specs">
                     Price
                     <button
