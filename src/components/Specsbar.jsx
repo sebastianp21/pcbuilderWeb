@@ -19,6 +19,26 @@ const SORT_MOTH_FIELDS = {
 
 };
 
+const SORT_RAM_FIELDS = {
+    name: "Name",
+    //speed
+    ram_type: "Ram Type",
+    speed: "Speed",
+
+
+    //mod
+    //modQuantity: "mod Quantity",
+    //modCapacity: "mod Capacity",
+    //capacity will add modQuantity and modCapacity both
+    // but sort based on capacity
+    capacity: "Modules",
+
+    casLatency: "Cas Latency",
+
+    price: "Price"
+
+};
+
 {/**
     specs for motherboard:
     "metadata" "name": "Gigabyte A520 M H AM4 DDR4 Micro ATX",
@@ -36,6 +56,9 @@ export default function Specsbar({ onSort, comp}) {
     } 
     else if (comp === "moth") {
         field = SORT_MOTH_FIELDS;
+    }
+    else if (comp === "ram") {
+        field = SORT_RAM_FIELDS;
     }
 
     {/**

@@ -95,6 +95,9 @@ def fet_moth():
 def fet_ram():
     rams_list = []
 
+    sort_key = request.args.get("sort")
+    order = request.args.get("order", "asc")
+
     path_to_RAMs = r'./data/open-db/RAM/'
 
     if not os.path.exists(path_to_RAMs):
@@ -106,6 +109,31 @@ def fet_ram():
         with open(new_path,'r') as json_file:
             data = json.load(json_file)
             rams_list.append(data)
+    
+    SORT_MAP = {
+        "name": lambda ram: ram.get("metadata", {}).get("name", ""),
+
+        ## speed 
+        "ram_type": lambda ram: ram.get("ram_type", ""),
+        "speed": lambda ram: ram.get("speed", ""),
+
+        ## modules
+        "modQuantity": lambda ram: ram.get("modules", {}).get("quantity", 0),
+        "modCapacity": lambda ram: ram.get("modules", {}).get("capacity_gb", 0),
+
+        #capacity
+        "capacity": lambda ram: ( ram.get("modules", {}).get("quantity", 0) * ram.get("modules", {}).get("capacity_gb", 0)),
+
+        #casLatency
+        "casLatency": lambda ram: int(ram.get("cas_latency", "")or 0)
+    }
+
+    if sort_key in SORT_MAP:
+        rams_list = quickSort(rams_list, key=SORT_MAP[sort_key])
+
+        if order == "desc":
+            rams_list.reverse()
+
     return jsonify(rams_list)
 
 @app.route('/api/stor')
