@@ -85,7 +85,7 @@ function Build() {
                   <span className="partQty">x{memoryItem.qty}</span>
                 </div>
               ) : (
-                <Link to="/products/memory" className="chooseBtn">
+                <Link to="/products/ram" className="chooseBtn">
                   + Choose Memory
                 </Link>
               )}

@@ -24,15 +24,6 @@ function Moth() {
       .then((data) => setBoards(data));
   }, []);
 
-  function handleSort(key) {
-    const newOrder = sortOrder === "asc" ? "desc" : "asc";
-    setSortOrder(newOrder);
-
-    fetch(`/api/moth?sort=${key}&order=${newOrder}`)
-      .then((res) => res.json())
-      .then((data) => setBoards(data));
-  }
-
 
   function addToCart(board) {
     const id = board?.opendb_id ?? board?.metadata?.id ?? board?.id ?? null;
@@ -46,28 +37,34 @@ function Moth() {
     let newCart;
 
     if (existingIndex >= 0) {
-      // bump quantity and ensure type is set
-      newCart = cart.map((item, i) =>
-        i === existingIndex
-          ? { ...item, qty: (item.qty || 1) + 1, type: "motherboard" }
-          : item
-      );
-    } else {
-      // NEW cart item – tag as motherboard
-      newCart = [...cart, { id, name, qty: 1, type: "motherboard" }];
+        // bump quantity and ensure type is set
+        newCart = cart.map((item, i) =>
+          i === existingIndex
+            ? { ...item, qty: (item.qty || 1) + 1, type: "motherboard" }
+            : item
+        );
+     } 
+    else {
+        // NEW cart item – tag as motherboard
+        newCart = [...cart, { id, name, qty: 1, type: "motherboard" }];
     }
-
     setCart(newCart);
     try {
       localStorage.setItem("cart", JSON.stringify(newCart));
     } catch (e) {
       console.error("Could not save cart to localStorage", e);
     }
-    console.log("Added motherboard to cart:", {
-      id,
-      name,
-      type: "motherboard",
-    });
+
+    
+  }
+
+  function handleSort(key) {
+    const newOrder = sortOrder === "asc" ? "desc" : "asc";
+    setSortOrder(newOrder);
+
+    fetch(`/api/moth?sort=${key}&order=${newOrder}`)
+      .then((res) => res.json())
+      .then((data) => setBoards(data));
   }
 
   return (
@@ -100,7 +97,7 @@ function Moth() {
                     Price
                     <button
                       type="button"
-                      onClick={() => addToCart(cpu)}
+                      onClick={() => addToCart(board)}
                       style={{ marginLeft: "8px" }}
                     >
                       🛒 Add
