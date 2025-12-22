@@ -42,7 +42,7 @@ def fet_cpus():
         "microarch": lambda cpu: cpu["microarchitecture"] or "",
         "tdp": lambda cpu: cpu["tdp"] or  0
     }
-    
+
     start,end = None,None
 
     if sort_key in SORT_MAP:
@@ -91,11 +91,19 @@ def fet_moth():
         "formFactor": lambda m: m.get("form_factor", "")
     }
 
+    start,end = None,None
+
     if sort_key in SORT_MAP:
+        start = time.perf_counter()
         moths_list = quickSort(moths_list, key=SORT_MAP[sort_key])
 
         if order == "desc":
             moths_list.reverse()
+        end = time.perf_counter()
+    if end == None and start == None:
+        end,start = 0,0
+    elapsed_ms = (end - start) * 1000
+    print(f"Motherboard sort by '{sort_key}' took {elapsed_ms:.2f} ms")
 
     return jsonify(moths_list)
 
@@ -136,11 +144,20 @@ def fet_ram():
         "casLatency": lambda ram: int(ram.get("cas_latency", "")or 0)
     }
 
+    start,end = None,None
+
     if sort_key in SORT_MAP:
+        start = time.perf_counter()
         rams_list = quickSort(rams_list, key=SORT_MAP[sort_key])
 
         if order == "desc":
             rams_list.reverse()
+        end = time.perf_counter()
+    if end == None and start == None:
+        end,start = 0,0
+    elapsed_ms = (end - start) * 1000
+    print(f"RAMs sort by '{sort_key}' took {elapsed_ms:.2f} ms")
+
 
     return jsonify(rams_list)
 
