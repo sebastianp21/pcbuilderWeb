@@ -85,6 +85,10 @@ function Mem() {
           <h1 className="p_title">RAMs</h1>
         </div>
 
+        <div>
+          {rams.length} RAMs{rams.length !== 1 ? "s" : ""} fetched
+        </div>
+
         <Specsbar comp="ram" onSort={handleSort}  />
 
         <div className="cpu_products">

@@ -73,6 +73,10 @@ function Cpu() {
           <h1 className="p_title">CPUs</h1>
         </div>
 
+        <div>
+          {cpus.length} CPU{cpus.length !== 1 ? "s" : ""} fetched
+        </div>
+
         <Specsbar comp="cpu" onSort={handleSort} />
 
         <div className="cpu_products">

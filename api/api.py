@@ -37,17 +37,25 @@ def fet_cpus():
     SORT_MAP = {
         "name": lambda cpu: cpu["metadata"]["name"],
         "cores": lambda cpu: cpu["cores"]["total"],
-        "baseClock": lambda cpu: cpu["clocks"]["performance"]["base"],
-        "boostClock": lambda cpu: cpu["clocks"]["performance"]["boost"],
-        "microarch": lambda cpu: cpu["microarchitecture"],
-        "tdp": lambda cpu: cpu["tdp"]
+        "baseClock": lambda cpu: cpu["clocks"]["performance"]["base"] or 0,
+        "boostClock": lambda cpu: cpu["clocks"]["performance"]["boost"] or 0,
+        "microarch": lambda cpu: cpu["microarchitecture"] or "",
+        "tdp": lambda cpu: cpu["tdp"] or  0
     }
 
+    start,end = None,None
+
     if sort_key in SORT_MAP:
+        start = time.perf_counter()
         cpus_list = quickSort(cpus_list, key=SORT_MAP[sort_key])
 
         if order == "desc":
             cpus_list.reverse()
+        end = time.perf_counter()
+    if end == None and start == None:
+        end,start = 0,0
+    elapsed_ms = (end - start) * 1000
+    print(f"CPU sort by '{sort_key}' took {elapsed_ms:.2f} ms")
 
     return jsonify(cpus_list)
 
@@ -83,11 +91,19 @@ def fet_moth():
         "formFactor": lambda m: m.get("form_factor", "")
     }
 
+    start,end = None,None
+
     if sort_key in SORT_MAP:
+        start = time.perf_counter()
         moths_list = quickSort(moths_list, key=SORT_MAP[sort_key])
 
         if order == "desc":
             moths_list.reverse()
+        end = time.perf_counter()
+    if end == None and start == None:
+        end,start = 0,0
+    elapsed_ms = (end - start) * 1000
+    print(f"Motherboard sort by '{sort_key}' took {elapsed_ms:.2f} ms")
 
     return jsonify(moths_list)
 
@@ -128,11 +144,20 @@ def fet_ram():
         "casLatency": lambda ram: int(ram.get("cas_latency", "")or 0)
     }
 
+    start,end = None,None
+
     if sort_key in SORT_MAP:
+        start = time.perf_counter()
         rams_list = quickSort(rams_list, key=SORT_MAP[sort_key])
 
         if order == "desc":
             rams_list.reverse()
+        end = time.perf_counter()
+    if end == None and start == None:
+        end,start = 0,0
+    elapsed_ms = (end - start) * 1000
+    print(f"RAMs sort by '{sort_key}' took {elapsed_ms:.2f} ms")
+
 
     return jsonify(rams_list)
 
