@@ -75,6 +75,10 @@ function Moth() {
           <h1 className="p_title">Motherboards</h1>
         </div>
 
+        <div>
+          {boards.length} Motherboards{boards.length !== 1 ? "s" : ""} fetched
+        </div>
+
         <div className="cpu_productsUI">
           <Specsbar comp="moth" onSort={handleSort}/>
 
