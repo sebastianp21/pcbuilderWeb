@@ -28,6 +28,12 @@ function Build() {
     return () => window.removeEventListener("storage", onStorage);
   }, []);
 
+  // clear cart handler
+  function clearCart() {
+    setCart([]);
+    localStorage.removeItem("cart"); 
+  }
+
   // look up the selected item for each component slot
   const cpuItem = cart.find((it) => it.type === "cpu");
   const motherboardItem = cart.find((it) => it.type === "motherboard");
@@ -38,7 +44,14 @@ function Build() {
     <>
       <Waybar />
       <div className="buildPage">
-        <h1 className="build_title">Choose Your Parts</h1>
+        <div className="buildHeaderRow">
+          <h1 className="build_title">
+            Choose Your Parts
+            <button type="button" className="clearCartBtn" onClick={clearCart}>
+              Clear cart
+            </button>
+          </h1>
+        </div>
 
         <div className="buildTable">
           {/* CPU row */}
@@ -108,8 +121,6 @@ function Build() {
               )}
             </div>
           </div>
-
-          {/* Add more component rows here (GPU, PSU, Case, etc.) with their own types */}
         </div>
       </div>
     </>

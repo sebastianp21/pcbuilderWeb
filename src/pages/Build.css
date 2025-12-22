@@ -144,3 +144,24 @@
   /* color: #6b7280; */
   margin-left: 8px;
 }
+
+
+.buildHeaderRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.clearCartBtn {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  /* background: #f9fafb; */
+  cursor: pointer;
+}
+
+.clearCartBtn:hover {
+  background: red;
+  border-color: #fecaca;
+}
