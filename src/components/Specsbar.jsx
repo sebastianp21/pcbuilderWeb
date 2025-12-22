@@ -1,24 +1,65 @@
 import './Specsbar.css'
 
-function SpecsOption(specs, children) {
-    const[isActive,setIsActive] = useState(false);
+const SORT_CPU_FIELDS = {
+  name: "Name",
+  cores: "Core Count",
+  baseClock: "Performance Core Clock",
+  boostClock: "Performance Core Boost Clock",
+  microarch: "Microarchitecture",
+  price: "Price"
+};
 
-    return (
-        <>
-        <div className='specButton' onClick={
-            () => alert(dataSpecsCPU[key])
-            }>
-            <span>^</span>
-            <p className='specsFont'>{specs}</p>
-        </div>
-        <p>{children}</p>
-        </>
+const SORT_MOTH_FIELDS = {
+    name: "Name",
+    socket: "Socket",
+    memorySlots: "Memory Slots",
+    memoryMax: "Memory Max",
+    formFactor: "Form Factor",
+    price: "Price"
 
-    );
+};
 
-}
+const SORT_RAM_FIELDS = {
+    name: "Name",
+    //speed
+    ram_type: "Ram Type",
+    speed: "Speed",
 
-export default function Specsbar() {
+
+    //mod
+    //modQuantity: "mod Quantity",
+    //modCapacity: "mod Capacity",
+    //capacity will add modQuantity and modCapacity both
+    // but sort based on capacity
+    capacity: "Modules",
+
+    casLatency: "Cas Latency",
+
+    price: "Price"
+
+};
+
+{/**
+    specs for motherboard:
+    "metadata" "name": "Gigabyte A520 M H AM4 DDR4 Micro ATX",
+    "socket": "LGA775",
+    "memory" "slots": 2
+    "memory" "max": 64,
+    "form_factor": "Micro ATX",
+    "color": "BLACK"
+     */}
+export default function Specsbar({ onSort, comp}) {
+    let field = {};
+
+    if (comp === "cpu") {
+        field = SORT_CPU_FIELDS;
+    } 
+    else if (comp === "moth") {
+        field = SORT_MOTH_FIELDS;
+    }
+    else if (comp === "ram") {
+        field = SORT_RAM_FIELDS;
+    }
 
     {/**
         Change const to Name : 'cpu.metadata.name'
@@ -26,27 +67,18 @@ export default function Specsbar() {
         #https://react.dev/learn/sharing-state-between-components 
         */}
 
-    const dataSpecsCPU = {
-        specName : 'Name',
-        specCores : 'Core Count',
-        specPerfCore : 'Performance Core Clock',
-        specPerfCoreBoost : 'Performance Core Boost Clock',
-        spechMicroarch : 'Microarchitecture',
-        specPrice : 'Price'
-
-    };
-
     return (
         <>
             <div className="specsbars_cont cpu_item_row">
                 
-                {Object.keys(dataSpecsCPU).map((key) => (
+                {Object.entries(field).map(([key, label]) => (
                     <div className=" specsbars_div" key={key}>
-                        <div className='specButton' onClick={
-                            () => alert(dataSpecsCPU[key])
-                        }>
-                            <span>^</span>
-                            <p className='specsFont'>{dataSpecsCPU[key]}</p>
+                        <div 
+                        className='specButton' 
+                        onClick={() => onSort(key)}
+                        >
+                            <span> ^</span>
+                            <p className='specsFont'>{label}</p>
                         </div>
                         
                     </div>

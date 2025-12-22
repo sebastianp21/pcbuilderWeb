@@ -19,7 +19,7 @@ function Products() {
                         <Link to={"/products/moth"}><li>Motherboards</li></Link>
                         {/* <li>Motherboards</li> */}
                         <li>CPU Coolers</li>
-                        <li>Memory</li>
+                        <Link to={"/products/ram"}><li>Memory</li></Link>
                         <li>Storage</li>
                         <li>Video Cards</li>
                         <li>Cases</li>

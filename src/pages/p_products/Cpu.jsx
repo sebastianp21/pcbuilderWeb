@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 function Cpu() {
   const [cpus, setCpus] = useState([]);
+  const [sortOrder, setSortOrder] = useState("asc");
   const [cart, setCart] = useState(() => {
     try {
       const raw = JSON.parse(localStorage.getItem("cart") || "[]");
@@ -54,6 +55,16 @@ function Cpu() {
     console.log("Added to cart:", { id, name, type: "cpu" });
   }
 
+  function handleSort(key) {
+  const newOrder = sortOrder === "asc" ? "desc" : "asc";
+  setSortOrder(newOrder);
+
+  fetch(`/api/cpu?sort=${key}&order=${newOrder}`)
+    .then((res) => res.json())
+    .then((data) => setCpus(data));
+  }
+
+
   return (
     <>
       <Waybar />
@@ -61,6 +72,8 @@ function Cpu() {
         <div className="land_p_title">
           <h1 className="p_title">CPUs</h1>
         </div>
+
+        <Specsbar comp="cpu" onSort={handleSort} />
 
         <div className="cpu_products">
           {cpus.map((cpu, index) => {
